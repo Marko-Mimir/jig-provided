@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://donw38lcr332n"]
+
+[node name="FileDialog" type="FileDialog"]
+title = "Open a File"
+initial_position = 2
+file_mode = 0
+display_mode = 1
+access = 2
+filters = PackedStringArray("*.png", "*.jpeg", "*.webp")

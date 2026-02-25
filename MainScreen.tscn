@@ -1,0 +1,754 @@
+[gd_scene load_steps=45 format=3 uid="uid://dlvotmoec62ct"]
+
+[ext_resource type="Script" uid="uid://c2e3eubivmq0y" path="res://sprites/audio_manger.gd" id="1_cshku"]
+[ext_resource type="Theme" uid="uid://d4h8iyanl2hlj" path="res://main_theme.tres" id="2_i8u74"]
+[ext_resource type="Script" uid="uid://coxo1insj21x0" path="res://sprites/playback_menu.gd" id="3_ih8ls"]
+[ext_resource type="Texture2D" uid="uid://crlvkx6q8ihrx" path="res://assets/crossfade-clicked.png" id="3_jfyhk"]
+[ext_resource type="Script" uid="uid://4dsxxg35fn22" path="res://playlist_menu.gd" id="4_453mu"]
+[ext_resource type="Texture2D" uid="uid://f0c3uiorxj0u" path="res://assets/crossfade-normal.png" id="4_sbu2q"]
+[ext_resource type="Script" uid="uid://b2kax31gi653d" path="res://sprites/song_menu.gd" id="5_0elsd"]
+[ext_resource type="Texture2D" uid="uid://dx882tm70qmiu" path="res://assets/shuffle-enable.png" id="5_0r4ve"]
+[ext_resource type="Script" uid="uid://b8fh4rdkk3x5m" path="res://sprites/playlist_manager.gd" id="5_kyyy7"]
+[ext_resource type="PackedScene" uid="uid://dhltc78x8305e" path="res://objects/playlist.tscn" id="5_lyg07"]
+[ext_resource type="Texture2D" uid="uid://cxnle3kswanwy" path="res://assets/shuffle-disable.png" id="6_aalp6"]
+[ext_resource type="Texture2D" uid="uid://bdwgns3kw2p6f" path="res://assets/playlistIcon/playlist.png" id="6_lple0"]
+[ext_resource type="PackedScene" uid="uid://dsrtbq2pn6srh" path="res://objects/song.tscn" id="6_u8xjt"]
+[ext_resource type="Texture2D" uid="uid://bkk4rjda6m50b" path="res://assets/nothing.png" id="7_0elsd"]
+[ext_resource type="Texture2D" uid="uid://dmr4eago1q80q" path="res://assets/left.png" id="7_rcqi8"]
+[ext_resource type="PackedScene" uid="uid://drudgpduuu6tk" path="res://objects/playlist_header.tscn" id="7_tt5uq"]
+[ext_resource type="Texture2D" uid="uid://c2ctr0rcclhxk" path="res://assets/left-click.png" id="8_13pu5"]
+[ext_resource type="Texture2D" uid="uid://bfup7grbe8wgp" path="res://assets/iconEdit-click.png" id="8_u8xjt"]
+[ext_resource type="Texture2D" uid="uid://cjlux2rc71g38" path="res://assets/pause.png" id="9_3g132"]
+[ext_resource type="Texture2D" uid="uid://dqijru0jw5w40" path="res://assets/iconEdit-Hover.png" id="9_lyg07"]
+[ext_resource type="Texture2D" uid="uid://lalk56mptx0l" path="res://assets/play.png" id="10_ky1jv"]
+[ext_resource type="Texture2D" uid="uid://1kpakpas4v52" path="res://assets/x.png" id="10_tt5uq"]
+[ext_resource type="Texture2D" uid="uid://bnwduh2osmxn0" path="res://assets/Right.png" id="11_24hiu"]
+[ext_resource type="Script" uid="uid://ckylqxshpbi1s" path="res://sprites/playlist_selector.gd" id="11_lple0"]
+[ext_resource type="Texture2D" uid="uid://dtaphplnvjwqo" path="res://assets/right-click.png" id="12_p3m18"]
+[ext_resource type="Texture2D" uid="uid://co73sxm8web87" path="res://assets/repeat-enabled.png" id="13_d83l3"]
+[ext_resource type="Texture2D" uid="uid://bde5b2mafbvj2" path="res://assets/repeat-disable.png" id="14_i5oku"]
+[ext_resource type="Script" uid="uid://064af2r1xdsj" path="res://sprites/playback_catagory.gd" id="28_0r4ve"]
+[ext_resource type="Script" uid="uid://d3tf00doddg4y" path="res://sprites/debug/TEMP_x_butotn.gd" id="28_p3m18"]
+[ext_resource type="Script" uid="uid://x0fedifk5mpf" path="res://sprites/playback_preset.gd" id="28_sbu2q"]
+[ext_resource type="AudioStream" uid="uid://bb0uirlds8j7l" path="res://sfx/pfx/Slight-Drizzle.mp3" id="30_24hiu"]
+[ext_resource type="AudioStream" uid="uid://dgtyhco8i2how" path="res://sfx/pfx/storm.mp3" id="31_24hiu"]
+[ext_resource type="AudioStream" uid="uid://co4maxahucncq" path="res://sfx/pfx/Wispy_Wind.mp3" id="32_d83l3"]
+[ext_resource type="AudioStream" uid="uid://dhvldpvstilt1" path="res://sfx/pfx/softWave.mp3" id="33_24hiu"]
+[ext_resource type="AudioStream" uid="uid://dbj7nl8u64cr4" path="res://sfx/pfx/hardWave.mp3" id="34_p3m18"]
+[ext_resource type="AudioStream" uid="uid://brib188com4lq" path="res://sfx/pfx/Market.mp3" id="35_s76gs"]
+[ext_resource type="Script" uid="uid://dp28m7y3ntxm3" path="res://sprites/sfx_manager.gd" id="37_i5oku"]
+[ext_resource type="Script" uid="uid://7i5gcv2uoljh" path="res://sprites/sfx.gd" id="38_re7a5"]
+[ext_resource type="AudioStream" uid="uid://dkxb8gmalnvfu" path="res://sfx/violin.mp3" id="39_re7a5"]
+[ext_resource type="AudioStream" uid="uid://cffebc3xxtl26" path="res://sfx/Earthquake.mp3" id="39_s76gs"]
+
+[sub_resource type="Animation" id="Animation_453mu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ih8ls"]
+resource_name = "in"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-200, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_7pmop"]
+resource_name = "out"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-200, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b26h7"]
+_data = {
+&"RESET": SubResource("Animation_453mu"),
+&"in": SubResource("Animation_ih8ls"),
+&"out": SubResource("Animation_7pmop")
+}
+
+[node name="MainMenu" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.5, 1.5)
+
+[node name="AudioProcesser" type="Node2D" parent="." node_paths=PackedStringArray("songStream", "nextSongStream", "shuffle", "loop", "play", "songName", "timeline", "crossfade", "durration", "current", "volume")]
+unique_name_in_owner = true
+script = ExtResource("1_cshku")
+songStream = NodePath("CurrentStream")
+nextSongStream = NodePath("NextStream")
+shuffle = NodePath("PanelContainer/HBoxContainer/Shuffle")
+loop = NodePath("PanelContainer/HBoxContainer/Loop")
+play = NodePath("PanelContainer/HBoxContainer/Play")
+songName = NodePath("name")
+timeline = NodePath("time")
+crossfade = NodePath("PanelContainer/HBoxContainer/Crossfade")
+durration = NodePath("time/duration")
+current = NodePath("time/current")
+volume = NodePath("volume")
+metadata/_custom_type_script = "uid://c2e3eubivmq0y"
+
+[node name="CurrentStream" type="AudioStreamPlayer" parent="AudioProcesser"]
+
+[node name="NextStream" type="AudioStreamPlayer" parent="AudioProcesser"]
+
+[node name="PanelContainer" type="PanelContainer" parent="AudioProcesser"]
+offset_left = 11.0
+offset_top = 166.0
+offset_right = 157.0
+offset_bottom = 196.0
+theme = ExtResource("2_i8u74")
+theme_type_variation = &"basePanel"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="AudioProcesser/PanelContainer"]
+layout_mode = 2
+
+[node name="Crossfade" type="CheckBox" parent="AudioProcesser/PanelContainer/HBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+theme_override_icons/checked = ExtResource("3_jfyhk")
+theme_override_icons/unchecked = ExtResource("4_sbu2q")
+flat = true
+
+[node name="Shuffle" type="CheckBox" parent="AudioProcesser/PanelContainer/HBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+theme_override_icons/checked = ExtResource("5_0r4ve")
+theme_override_icons/unchecked = ExtResource("6_aalp6")
+flat = true
+
+[node name="Left" type="TextureButton" parent="AudioProcesser/PanelContainer/HBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+texture_normal = ExtResource("7_rcqi8")
+texture_pressed = ExtResource("8_13pu5")
+texture_hover = ExtResource("8_13pu5")
+stretch_mode = 3
+
+[node name="Play" type="CheckBox" parent="AudioProcesser/PanelContainer/HBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+theme_override_icons/checked = ExtResource("9_3g132")
+theme_override_icons/unchecked = ExtResource("10_ky1jv")
+flat = true
+
+[node name="Right" type="TextureButton" parent="AudioProcesser/PanelContainer/HBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+texture_normal = ExtResource("11_24hiu")
+texture_pressed = ExtResource("12_p3m18")
+texture_hover = ExtResource("12_p3m18")
+stretch_mode = 3
+
+[node name="Loop" type="CheckBox" parent="AudioProcesser/PanelContainer/HBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+theme_override_icons/checked = ExtResource("13_d83l3")
+theme_override_icons/unchecked = ExtResource("14_i5oku")
+flat = true
+
+[node name="time" type="HSlider" parent="AudioProcesser"]
+offset_left = -117.0
+offset_top = 196.0
+offset_right = 302.0
+offset_bottom = 212.0
+theme = ExtResource("2_i8u74")
+
+[node name="current" type="RichTextLabel" parent="AudioProcesser/time"]
+layout_mode = 0
+offset_left = -39.0
+offset_top = 1.0
+offset_right = 1.0
+offset_bottom = 41.0
+text = "00:00"
+
+[node name="duration" type="RichTextLabel" parent="AudioProcesser/time"]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 1.0
+offset_right = 464.0
+offset_bottom = 41.0
+text = "00:00"
+
+[node name="name" type="RichTextLabel" parent="AudioProcesser"]
+offset_left = -160.0
+offset_top = 178.0
+offset_right = 9.0
+offset_bottom = 202.0
+theme = ExtResource("2_i8u74")
+text = "No Song Active"
+autowrap_mode = 0
+
+[node name="volume" type="HSlider" parent="AudioProcesser"]
+offset_left = 178.0
+offset_top = 179.0
+offset_right = 302.0
+offset_bottom = 195.0
+theme = ExtResource("2_i8u74")
+max_value = 2.0
+step = 0.01
+value = 1.0
+
+[node name="duration" type="RichTextLabel" parent="AudioProcesser/volume"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = -10.0
+offset_right = 86.0
+offset_bottom = 9.0
+mouse_filter = 2
+text = "Volume"
+
+[node name="PlaylistMenu" type="Control" parent="." node_paths=PackedStringArray("list", "songMenu", "playlistEditor")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_453mu")
+list = NodePath("ScrollContainer/MarginContainer/VBoxContainer")
+playlist = ExtResource("5_lyg07")
+songMenu = NodePath("../SongMenu")
+playlistEditor = NodePath("../SongMenu/PlaylistManager")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PlaylistMenu"]
+layout_mode = 0
+offset_left = -384.0
+offset_top = -216.0
+offset_right = -166.0
+offset_bottom = 216.0
+mouse_filter = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PlaylistMenu/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 90
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PlaylistMenu/ScrollContainer/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SongMenu" type="Control" parent="." node_paths=PackedStringArray("where", "scroll", "playlistEditor", "selector")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("2_i8u74")
+script = ExtResource("5_0elsd")
+where = NodePath("ScrollContainer/MarginContainer/VBoxContainer")
+scroll = NodePath("ScrollContainer")
+header = ExtResource("7_tt5uq")
+songScene = ExtResource("6_u8xjt")
+playlistEditor = NodePath("PlaylistManager")
+selector = NodePath("PlaylistSelector")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SongMenu"]
+layout_mode = 0
+offset_left = -156.0
+offset_top = -205.0
+offset_right = 352.0
+offset_bottom = 163.0
+mouse_filter = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="SongMenu/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_bottom = 90
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SongMenu/ScrollContainer/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PlaylistSelector" type="Control" parent="SongMenu" node_paths=PackedStringArray("template", "list")]
+visible = false
+anchors_preset = 0
+offset_left = -57.0
+offset_top = -145.0
+offset_right = -17.0
+offset_bottom = -105.0
+script = ExtResource("11_lple0")
+template = NodePath("PanelContainer/MarginContainer/VBoxContainer/template")
+list = NodePath("PanelContainer/MarginContainer/VBoxContainer")
+
+[node name="PanelContainer" type="PanelContainer" parent="SongMenu/PlaylistSelector"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 202.0
+theme_type_variation = &"basePanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="SongMenu/PlaylistSelector/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SongMenu/PlaylistSelector/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SongMenu/PlaylistSelector/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Select a playlist"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="SongMenu/PlaylistSelector/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="SongMenu/PlaylistSelector/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="template" type="Button" parent="SongMenu/PlaylistSelector/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Cancel"
+
+[node name="PlaylistManager" type="Control" parent="SongMenu" node_paths=PackedStringArray("plMenu", "songMenu", "PlaylistName", "PlaylistDesc", "icon", "ChangeIcon", "NameError", "RemoveIcon", "confirm")]
+visible = false
+anchors_preset = 0
+offset_left = -150.0
+offset_top = -203.0
+offset_right = -110.0
+offset_bottom = -163.0
+theme = ExtResource("2_i8u74")
+script = ExtResource("5_kyyy7")
+plMenu = NodePath("../../PlaylistMenu")
+songMenu = NodePath("..")
+PlaylistName = NodePath("plDesc2")
+PlaylistDesc = NodePath("plDesc")
+icon = NodePath("icon")
+ChangeIcon = NodePath("TextureButton")
+NameError = NodePath("errors/RichTextLabel")
+RemoveIcon = NodePath("TextureButton/removeIcon")
+confirm = NodePath("confirm")
+
+[node name="plDesc2" type="TextEdit" parent="SongMenu/PlaylistManager"]
+layout_mode = 0
+offset_left = 103.0
+offset_right = 448.0
+offset_bottom = 24.0
+placeholder_text = "Playlist Name"
+
+[node name="plDesc" type="TextEdit" parent="SongMenu/PlaylistManager"]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 31.0
+offset_right = 448.0
+offset_bottom = 128.0
+placeholder_text = "Playlist Description"
+
+[node name="icon" type="TextureRect" parent="SongMenu/PlaylistManager"]
+custom_minimum_size = Vector2(86, 86)
+layout_mode = 0
+offset_left = -2.0
+offset_right = 84.0
+offset_bottom = 86.0
+texture = ExtResource("6_lple0")
+expand_mode = 1
+
+[node name="TextureButton" type="TextureButton" parent="SongMenu/PlaylistManager"]
+layout_mode = 0
+offset_left = -2.0
+offset_right = 84.0
+offset_bottom = 86.0
+texture_normal = ExtResource("7_0elsd")
+texture_pressed = ExtResource("8_u8xjt")
+texture_hover = ExtResource("9_lyg07")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="SongMenu/PlaylistManager/TextureButton"]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 90.0
+offset_right = 88.0
+offset_bottom = 113.0
+text = "Playlist Icon"
+
+[node name="removeIcon" type="Button" parent="SongMenu/PlaylistManager/TextureButton"]
+visible = false
+layout_mode = 0
+offset_left = -3.0
+offset_top = 70.0
+offset_right = 14.0
+offset_bottom = 87.0
+icon = ExtResource("10_tt5uq")
+expand_icon = true
+
+[node name="confirm" type="Button" parent="SongMenu/PlaylistManager"]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 139.0
+offset_right = 294.0
+offset_bottom = 159.0
+text = "Create Playlist"
+
+[node name="errors" type="VBoxContainer" parent="SongMenu/PlaylistManager"]
+layout_mode = 0
+offset_top = 168.0
+offset_right = 241.0
+offset_bottom = 208.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SongMenu/PlaylistManager/errors"]
+visible = false
+layout_mode = 2
+bbcode_enabled = true
+text = "[color=red]Playlist Name must not be blank."
+fit_content = true
+
+[node name="PlaybackMenu" type="Control" parent="." node_paths=PackedStringArray("animationPlayer", "soundButton", "presetButton", "presetMenu", "soundmenu")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("2_i8u74")
+script = ExtResource("3_ih8ls")
+animationPlayer = NodePath("AnimationPlayer")
+soundButton = NodePath("Soundboard/Button")
+presetButton = NodePath("Presets/Button")
+presetMenu = NodePath("ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset")
+soundmenu = NodePath("ColorRect/ScrollContainer/MarginContainer/VBoxContainer/sound")
+
+[node name="ColorRect" type="ColorRect" parent="PlaybackMenu"]
+z_index = 500
+layout_mode = 0
+offset_left = 384.0
+offset_top = -228.0
+offset_right = 586.0
+offset_bottom = 227.0
+color = Color(0.17254902, 0.17254902, 0.17254902, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PlaybackMenu/ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 15.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PlaybackMenu/ColorRect/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Preset" type="VBoxContainer" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Lol theres no way where i can finish this in time, but might be able to get weather done. In the end its going to have. a lot more stuff here :)"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Label"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 85.0
+offset_right = 17.0
+offset_bottom = 98.0
+theme_type_variation = &"highlightButton"
+icon = ExtResource("10_tt5uq")
+script = ExtResource("28_p3m18")
+
+[node name="Favourite" type="VBoxContainer" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset"]
+visible = false
+layout_mode = 2
+
+[node name="EnviroHead" type="CheckBox" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset"]
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"dropdown"
+text = "Enviroment"
+
+[node name="Enviroment" type="VBoxContainer" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset" node_paths=PackedStringArray("head", "conflicts", "volume")]
+layout_mode = 2
+script = ExtResource("28_0r4ve")
+head = NodePath("../EnviroHead")
+maxConcurrency = 3
+conflicts = {
+NodePath("Rain"): NodePath("Storm"),
+NodePath("Storm"): NodePath("Rain"),
+NodePath("Lwave"): NodePath("Rwave"),
+NodePath("Rwave"): NodePath("Lwave")
+}
+volume = NodePath("EnvVol")
+
+[node name="HSeparator" type="HSeparator" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Enviroment"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Enviroment"]
+layout_mode = 2
+text = "Enviroment Volume"
+horizontal_alignment = 1
+
+[node name="EnvVol" type="HSlider" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Enviroment"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+max_value = 2.0
+step = 0.01
+value = 1.0
+
+[node name="Rain" type="Button" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Enviroment"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"highlightButton"
+text = "Light Rain"
+script = ExtResource("28_sbu2q")
+audio = ExtResource("30_24hiu")
+
+[node name="Storm" type="Button" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Enviroment"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"highlightButton"
+text = "Heavy Rain / Storm"
+script = ExtResource("28_sbu2q")
+audio = ExtResource("31_24hiu")
+
+[node name="Wind" type="Button" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Enviroment"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"highlightButton"
+text = "Windy"
+script = ExtResource("28_sbu2q")
+audio = ExtResource("32_d83l3")
+
+[node name="Lwave" type="Button" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Enviroment"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"highlightButton"
+text = "Light Waves"
+script = ExtResource("28_sbu2q")
+audio = ExtResource("33_24hiu")
+
+[node name="Rwave" type="Button" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Enviroment"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"highlightButton"
+text = "Choppy Waves"
+script = ExtResource("28_sbu2q")
+audio = ExtResource("34_p3m18")
+
+[node name="Lochead" type="CheckBox" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset"]
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"dropdown"
+text = "Location"
+
+[node name="Location" type="VBoxContainer" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset" node_paths=PackedStringArray("head", "volume")]
+layout_mode = 2
+script = ExtResource("28_0r4ve")
+head = NodePath("../Lochead")
+volume = NodePath("LocVol")
+
+[node name="HSeparator" type="HSeparator" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Location"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Location"]
+layout_mode = 2
+text = "Location Volume"
+horizontal_alignment = 1
+
+[node name="LocVol" type="HSlider" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Location"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+max_value = 2.0
+step = 0.01
+value = 1.0
+
+[node name="Market" type="Button" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Location"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"highlightButton"
+text = "Market"
+script = ExtResource("28_sbu2q")
+audio = ExtResource("35_s76gs")
+
+[node name="Narrative" type="VBoxContainer" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset"]
+visible = false
+layout_mode = 2
+
+[node name="sound" type="VBoxContainer" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer" node_paths=PackedStringArray("left", "right", "volume")]
+layout_mode = 2
+script = ExtResource("37_i5oku")
+left = NodePath("HBoxContainer/Left")
+right = NodePath("HBoxContainer/Right")
+volume = NodePath("Vol")
+
+[node name="Label" type="Label" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/sound"]
+layout_mode = 2
+text = "SFX Volume"
+horizontal_alignment = 1
+
+[node name="Vol" type="HSlider" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/sound"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+max_value = 2.0
+step = 0.01
+value = 1.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/sound"]
+layout_mode = 2
+
+[node name="Left" type="VBoxContainer" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/sound/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Eartquake" type="Button" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/sound/HBoxContainer/Left"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"highlightButton"
+text = "Earthquake"
+script = ExtResource("38_re7a5")
+audio = ExtResource("39_s76gs")
+
+[node name="Right" type="VBoxContainer" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/sound/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Violin" type="Button" parent="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/sound/HBoxContainer/Right"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"highlightButton"
+text = "Bad Violin"
+script = ExtResource("38_re7a5")
+audio = ExtResource("39_re7a5")
+
+[node name="Presets" type="PanelContainer" parent="PlaybackMenu"]
+z_index = 499
+layout_mode = 0
+offset_left = 361.0
+offset_top = -76.0
+offset_right = 483.0
+offset_bottom = -35.0
+rotation = -1.5707964
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="PlaybackMenu/Presets"]
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"sideButton"
+
+[node name="MarginContainer" type="MarginContainer" parent="PlaybackMenu/Presets"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Label" type="Label" parent="PlaybackMenu/Presets/MarginContainer"]
+layout_mode = 2
+text = "Backgrounds
+"
+horizontal_alignment = 1
+
+[node name="Soundboard" type="PanelContainer" parent="PlaybackMenu"]
+z_index = 499
+layout_mode = 0
+offset_left = 361.0
+offset_top = 8.0
+offset_right = 441.0
+offset_bottom = 49.0
+rotation = -1.5707964
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="PlaybackMenu/Soundboard"]
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"sideButton"
+
+[node name="MarginContainer" type="MarginContainer" parent="PlaybackMenu/Soundboard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Label" type="Label" parent="PlaybackMenu/Soundboard/MarginContainer"]
+layout_mode = 2
+text = "Soundboard
+"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PlaybackMenu"]
+libraries = {
+&"": SubResource("AnimationLibrary_b26h7")
+}
+
+[node name="FileDialog" type="FileDialog" parent="."]
+title = "Open a File"
+file_mode = 0
+display_mode = 1
+access = 2
+filters = PackedStringArray("*.png", "*.webp", "*.jpeg")
+
+[connection signal="pressed" from="AudioProcesser/PanelContainer/HBoxContainer/Left" to="AudioProcesser" method="skipBack"]
+[connection signal="pressed" from="AudioProcesser/PanelContainer/HBoxContainer/Play" to="AudioProcesser" method="pausePlay"]
+[connection signal="button_down" from="AudioProcesser/PanelContainer/HBoxContainer/Right" to="AudioProcesser" method="skipForward"]
+[connection signal="drag_ended" from="AudioProcesser/time" to="AudioProcesser" method="_on_time_drag_ended"]
+[connection signal="drag_started" from="AudioProcesser/time" to="AudioProcesser" method="dragStart"]
+[connection signal="value_changed" from="AudioProcesser/volume" to="AudioProcesser" method="changeVolume"]
+[connection signal="button_down" from="SongMenu/PlaylistSelector/PanelContainer/MarginContainer/VBoxContainer/template" to="SongMenu/PlaylistSelector" method="_on_template_button_down"]
+[connection signal="button_down" from="SongMenu/PlaylistManager/TextureButton" to="SongMenu/PlaylistManager" method="ChangePlaylistIcon"]
+[connection signal="button_down" from="SongMenu/PlaylistManager/TextureButton/removeIcon" to="SongMenu/PlaylistManager" method="removeIcon"]
+[connection signal="button_down" from="SongMenu/PlaylistManager/confirm" to="SongMenu/PlaylistManager" method="confirmPlaylist"]
+[connection signal="button_down" from="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Label/Button" to="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/Preset/Label/Button" method="_on_button_down"]
+[connection signal="value_changed" from="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/sound/Vol" to="PlaybackMenu/ColorRect/ScrollContainer/MarginContainer/VBoxContainer/sound" method="_on_env_vol_value_changed"]

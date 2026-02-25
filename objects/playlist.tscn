@@ -1,0 +1,68 @@
+[gd_scene load_steps=8 format=3 uid="uid://dhltc78x8305e"]
+
+[ext_resource type="Theme" uid="uid://d4h8iyanl2hlj" path="res://main_theme.tres" id="1_ps8uo"]
+[ext_resource type="Script" uid="uid://xxnqcxjlt8t1" path="res://sprites/playlistObject.gd" id="2_h8kh3"]
+[ext_resource type="Texture2D" uid="uid://bdwgns3kw2p6f" path="res://assets/playlistIcon/playlist.png" id="2_vqrir"]
+[ext_resource type="Texture2D" uid="uid://cd6c4fgmepyfe" path="res://assets/MainButton.png" id="3_ekesu"]
+[ext_resource type="Texture2D" uid="uid://csv4lh647hjox" path="res://assets/MainButton-select.png" id="4_fndgd"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7ftk8"]
+texture = ExtResource("3_ekesu")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h0agj"]
+texture = ExtResource("4_fndgd")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[node name="PanelContainer" type="PanelContainer" node_paths=PackedStringArray("button", "image", "playlistName")]
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+mouse_filter = 2
+theme = ExtResource("1_ps8uo")
+script = ExtResource("2_h8kh3")
+normal = SubResource("StyleBoxTexture_7ftk8")
+selected = SubResource("StyleBoxTexture_h0agj")
+button = NodePath("Button")
+image = NodePath("MarginContainer/HBoxContainer/TextureRect")
+playlistName = NodePath("MarginContainer/HBoxContainer/Label")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+focus_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_vqrir")
+expand_mode = 3
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "Home"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="grab_contex"]

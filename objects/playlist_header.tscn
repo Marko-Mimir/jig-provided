@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3 uid="uid://drudgpduuu6tk"]
+
+[ext_resource type="Theme" uid="uid://d4h8iyanl2hlj" path="res://main_theme.tres" id="1_a5mur"]
+[ext_resource type="Script" uid="uid://ce7fpjegd77us" path="res://sprites/playlist_header.gd" id="2_7o328"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_7o328"]
+grow_begin = 7.0
+grow_end = 7.0
+thickness = 2
+
+[node name="PanelContainer" type="PanelContainer" node_paths=PackedStringArray("nameLabel", "desc", "sep", "hbox")]
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+theme = ExtResource("1_a5mur")
+theme_type_variation = &"basePanel"
+script = ExtResource("2_7o328")
+nameLabel = NodePath("MarginContainer/HBoxContainer/Name")
+desc = NodePath("MarginContainer/HBoxContainer/Description")
+sep = NodePath("MarginContainer/HBoxContainer/HSeparator")
+hbox = NodePath("MarginContainer/HBoxContainer")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 3
+
+[node name="HBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Name" type="RichTextLabel" parent="MarginContainer/HBoxContainer"]
+clip_contents = false
+layout_mode = 2
+bbcode_enabled = true
+text = "Home"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_7o328")
+
+[node name="Description" type="RichTextLabel" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+bbcode_enabled = true
+text = "Where all your songs lie"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1

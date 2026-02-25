@@ -1,0 +1,83 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsrtbq2pn6srh"]
+
+[ext_resource type="Theme" uid="uid://d4h8iyanl2hlj" path="res://main_theme.tres" id="1_3yxul"]
+[ext_resource type="Script" uid="uid://npjee4t5aggs" path="res://objects/song_container.gd" id="2_3yxul"]
+[ext_resource type="FontFile" uid="uid://b5u0241dm7kf1" path="res://DepartureMono-Regular.otf" id="3_1bi32"]
+
+[node name="PanelContainer" type="PanelContainer" node_paths=PackedStringArray("button", "title", "duration", "description", "editDesc", "playBox")]
+custom_minimum_size = Vector2(470, 0)
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme = ExtResource("1_3yxul")
+script = ExtResource("2_3yxul")
+font = ExtResource("3_1bi32")
+button = NodePath("Button")
+title = NodePath("MarginContainer/VBoxContainer/HBoxContainer/title")
+duration = NodePath("MarginContainer/VBoxContainer/HBoxContainer/duration")
+description = NodePath("MarginContainer/VBoxContainer/Description")
+editDesc = NodePath("MarginContainer/VBoxContainer/LineEdit")
+playBox = NodePath("playingBox")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+focus_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="title" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "T"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="VSeparator" type="VSeparator" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="duration" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+text = "T"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Description" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+text = "T"
+fit_content = true
+scroll_active = false
+
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+placeholder_text = "Song Description"
+
+[node name="playingBox" type="ColorRect" parent="."]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+color = Color(0, 0.5137255, 0.24705882, 0.19607843)
+
+[connection signal="button_down" from="Button" to="." method="on_click"]
+[connection signal="text_submitted" from="MarginContainer/VBoxContainer/LineEdit" to="." method="submitDescription"]
